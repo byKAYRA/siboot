@@ -205,7 +205,7 @@ class App:
                        "vpn": None, "via": None, "mobile": None},
             "mobile": {"on": False, "connecting": False, "note": False},
             "account": {"email": "", "team": "", "team_name": "", "free": None},
-            "choice": None, "custom": None, "run": self._run(catalog.SIDEINSTALLER), "task": None,
+            "choice": None, "custom": None, "run": self._run(catalog.WQDRAVIT), "task": None,
             "question": None, "next_id": 0, "pairing": None, "versions": None, "madeira_stable": None,
             "apps": None, "certs": None, "targets": None, "app_ids": None, "jit_apps": None,
             "catalog": sources.cached_catalog(), "sources": sources.sources(), "refreshing": False,
@@ -239,7 +239,7 @@ class App:
                       "version": k.get("version"), "size": k.get("size")} for p, k in catalog.all_kept()]
         with self.lock:
             i = self.i
-            choice = i["choice"] or {"build": catalog.SIDEINSTALLER, "channel": catalog.STABLE, "version": None}
+            choice = i["choice"] or {"build": catalog.WQDRAVIT, "channel": catalog.STABLE, "version": None}
             builds = [{"key": b, "name": catalog.NAMES[b], "short": catalog.SHORT[b],
                        "channels": catalog.channels(b, i["madeira_stable"] is True)} for b in catalog.ALL]
             versions = None
@@ -476,7 +476,7 @@ class App:
                 self.i["task"] = None
             r = self.i["run"]
             if not r["running"] and (r["done"] or r["error"]):
-                self.i["run"] = self._run(catalog.from_key(r["build"]) or catalog.SIDEINSTALLER)
+                self.i["run"] = self._run(catalog.from_key(r["build"]) or catalog.WQDRAVIT)
 
     # ------------------------------------------------------------ the device
 
@@ -805,7 +805,7 @@ class App:
 
     def _choice(self):
         with self.lock:
-            return dict(self.i["choice"] or {"build": catalog.SIDEINSTALLER, "channel": catalog.STABLE,
+            return dict(self.i["choice"] or {"build": catalog.WQDRAVIT, "channel": catalog.STABLE,
                                              "version": None})
 
     def load_versions(self):

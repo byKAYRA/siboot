@@ -402,7 +402,7 @@ def action(app, r, web):
     task = lambda tool, title, job: reply(app.spawn_task(tool, title, job, quiet=r.get("auto") is True))
     try:
         if a == "choose":
-            app.choose_build(catalog.from_key(_s(r, "build")) or catalog.SIDEINSTALLER,
+            app.choose_build(catalog.from_key(_s(r, "build")) or catalog.WQDRAVIT,
                              catalog.NIGHTLY if _s(r, "channel") == catalog.NIGHTLY else catalog.STABLE)
             return ok
         if a == "version":

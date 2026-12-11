@@ -35,31 +35,34 @@ class CatalogError(RuntimeError):
     pass
 
 
-SIDEINSTALLER, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM = (
-    "sideinstaller", "sidestore", "livecontainer", "madeira", "altstore", "custom")
-ALL = (SIDEINSTALLER, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM)
+WQDRAVIT, SIDEINSTALLER, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM = (
+    "wqdravit", "sideinstaller", "sidestore", "livecontainer", "madeira", "altstore", "custom")
+ALL = (WQDRAVIT, SIDEINSTALLER, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM)
 STABLE, NIGHTLY = "stable", "nightly"
 
 # Its full name, and what the Install button and the steps call it.
-NAMES = {SIDEINSTALLER: "SideInstaller", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer + SideStore",
+NAMES = {WQDRAVIT: "WQDravit", SIDEINSTALLER: "SideInstaller", SIDESTORE: "SideStore",
+         LIVECONTAINER: "LiveContainer + SideStore",
          MADEIRA: "Madeira", ALTSTORE: "AltStore", CUSTOM: "Custom .ipa"}
 SHORT = dict(NAMES, **{LIVECONTAINER: "SS + LiveContainer"})
 # GitHub "owner/repo" each comes from, and the release asset for the builds
 # that name it the same every time.
 MADEIRA_REPO = "willfaust/Madeira"
-REPOS = {SIDEINSTALLER: "FrizzleM/SideInstaller", SIDESTORE: "SideStore/SideStore",
+REPOS = {WQDRAVIT: "byKAYRA/siboot", SIDEINSTALLER: "FrizzleM/SideInstaller", SIDESTORE: "SideStore/SideStore",
          LIVECONTAINER: "LiveContainer/LiveContainer", MADEIRA: MADEIRA_REPO}
-ASSETS = {SIDEINSTALLER: "SideInstaller.ipa", SIDESTORE: "SideStore.ipa",
+ASSETS = {WQDRAVIT: "WQDravit-unsigned.ipa", SIDEINSTALLER: "SideInstaller.ipa", SIDESTORE: "SideStore.ipa",
           LIVECONTAINER: "LiveContainer+SideStore.ipa"}
 # The bundle identifier each is published under, before signing appends the
 # team; the URL scheme that opens it, for the finished install's button.
-BUNDLE_IDS = {SIDEINSTALLER: "com.frizzlem.sideinstaller", SIDESTORE: "com.SideStore.SideStore",
+BUNDLE_IDS = {WQDRAVIT: "com.wqdravit.app", SIDEINSTALLER: "com.frizzlem.sideinstaller",
+              SIDESTORE: "com.SideStore.SideStore",
               LIVECONTAINER: "com.kdt.livecontainer", MADEIRA: "com.willfaust.madeora",
               ALTSTORE: "com.rileytestut.AltStore"}
 URL_SCHEMES = {SIDEINSTALLER: "sideinstaller://", SIDESTORE: "sidestore://", LIVECONTAINER: "livecontainer://",
                ALTSTORE: "altstore-classic://"}
 # The start of every file a build is kept under.
-STEMS = {SIDEINSTALLER: "SideInstaller", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer+SideStore",
+STEMS = {WQDRAVIT: "WQDravit", SIDEINSTALLER: "SideInstaller", SIDESTORE: "SideStore",
+         LIVECONTAINER: "LiveContainer+SideStore",
          MADEIRA: "Madeira", ALTSTORE: "AltStore", CUSTOM: "Custom"}
 
 # LiveContainer's last nightly before its repository went (18 September
@@ -118,6 +121,8 @@ def recognize(bundle_id, sidestore_inside):
         return LIVECONTAINER
     if base(MADEIRA):
         return MADEIRA
+    if base(WQDRAVIT):
+        return WQDRAVIT
     if base(SIDEINSTALLER):
         return SIDEINSTALLER
     return None
